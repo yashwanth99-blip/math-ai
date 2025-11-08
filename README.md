@@ -116,8 +116,8 @@ This project was created as a single-developer effort to make advanced mathemati
 
 While we strive to provide accurate solutions, please note that:
 
-1. Results from WolframAlpha may occasionally contain errors
-2. The free tier of WolframAlpha API has limitations
+1. Results from local Ollama AI may occasionally contain errors
+2. Local AI processing may take longer than cloud services
 3. Complex problems may require specialized expertise to verify
 
 Always double-check important solutions against other sources!
@@ -128,7 +128,8 @@ This project is licensed under the GPL-3.0 License - see the [LICENSE](LICENSE) 
 
 ## 🙏 Acknowledgements
 
-- [WolframAlpha](https://www.wolframalpha.com/) for their powerful computational engine
+- [Ollama](https://ollama.ai/) for providing local AI model hosting
+- [Gemma 3](https://ollama.ai/library/gemma3) for the powerful AI model
 - [Next.js](https://nextjs.org/) for the React framework
 - [Tailwind CSS](https://tailwindcss.com/) for styling
 - [KaTeX](https://katex.org/) for beautiful math rendering
