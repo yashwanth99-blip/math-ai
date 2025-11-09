@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 
 export async function GET(request: Request) {
-  // Get parameters from URL
   const url = new URL(request.url);
   const query = url.searchParams.get('query');
 
@@ -12,8 +12,18 @@ export async function GET(request: Request) {
     );
   }
 
+  const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: 'Gemini API key not configured' },
+      { status: 500 }
+    );
+  }
+
   try {
-    // Create prompt for math problem solving
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+
     const prompt = `Solve this math problem step by step. Show all work and explain each step clearly.
 
 Problem: ${query}
@@ -22,80 +32,54 @@ Please provide a detailed, step-by-step solution. If it's an equation to solve, 
 
 Format your response with clear step numbering and explanations.`;
 
-    // Call Ollama API
-    const ollamaResponse = await fetch('http://localhost:11434/api/generate', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'gemma3',
-        prompt: prompt,
-        stream: false,
-      }),
-    });
+    const result = await model.generateContent(prompt);
+    const text = result.response.text();
 
-    if (!ollamaResponse.ok) {
-      throw new Error(`Ollama API error: ${ollamaResponse.status} ${ollamaResponse.statusText}`);
-    }
-
-    const data = await ollamaResponse.json();
-    const text = data.response;
-
-    // Process the response into steps
     const steps: string[] = [];
     steps.push(`Problem: ${query}`);
 
-    // Split the response by lines and process
-    const lines = text.split('\n').filter(line => line.trim() !== '');
+    const lines = text.split('\n').filter((line: string) => line.trim() !== '');
 
     let currentStep = '';
 
     for (const line of lines) {
       const trimmedLine = line.trim();
 
-      // Check if this looks like a step header
       if (trimmedLine.match(/^(step\s*\d+|solution:|answer:|result:)/i) ||
           trimmedLine.startsWith('**') ||
           (trimmedLine.length > 0 && !trimmedLine.startsWith(' ') && currentStep.length > 100)) {
 
-        // Save previous step if exists
         if (currentStep.trim()) {
           steps.push(currentStep.trim());
         }
 
-        // Start new step
         currentStep = trimmedLine;
       } else if (trimmedLine.length > 0) {
-        // Continue current step
         currentStep += (currentStep ? '\n' : '') + trimmedLine;
       }
     }
 
-    // Add the last step
     if (currentStep.trim()) {
       steps.push(currentStep.trim());
     }
 
-    // If no steps were parsed, add the full response as one step
     if (steps.length <= 1) {
       steps.push(text);
     }
 
     return NextResponse.json({ success: true, steps });
   } catch (error) {
-    console.error('Ollama API error:', error);
+    console.error('Gemini API error:', error);
 
-    // More descriptive error message
-    let errorMessage = 'An error occurred while calculating with the local AI model.';
+    let errorMessage = 'An error occurred while calculating with Gemini AI.';
 
     if (error instanceof Error) {
-      if (error.message.includes('fetch')) {
-        errorMessage = 'Cannot connect to Ollama. Please make sure Ollama is running and the gemma3 model is loaded.';
-      } else if (error.message.includes('404')) {
-        errorMessage = 'Model not found. Please ensure the gemma3 model is installed in Ollama.';
+      if (error.message.includes('API key')) {
+        errorMessage = 'Invalid Gemini API key. Please check your configuration.';
+      } else if (error.message.includes('quota')) {
+        errorMessage = 'API quota exceeded. Please try again later.';
       } else {
-        errorMessage = `Ollama error: ${error.message}`;
+        errorMessage = `Gemini error: ${error.message}`;
       }
     }
 
@@ -104,4 +88,4 @@ Format your response with clear step numbering and explanations.`;
       { status: 500 }
     );
   }
-} 
+}

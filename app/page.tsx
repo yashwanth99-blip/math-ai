@@ -43,23 +43,23 @@ export default function Home() {
           <div className="mb-10 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-xl shadow-sm">
             <h3 className="font-bold text-blue-800 dark:text-blue-300 mb-3 flex items-center">
               <span className="text-xl mr-2">🚀</span> 
-              New: WolframAlpha API Integration!
+              Powered by Gemini AI
             </h3>
             <p className="text-sm text-blue-700 dark:text-blue-400 mb-3 leading-relaxed">
-              We now use the powerful computation engine of the world-renowned WolframAlpha to solve your math problems!
+              We now use Google&apos;s advanced Gemini AI to solve your math problems with detailed step-by-step explanations!
             </p>
             <ul className="text-sm text-blue-700 dark:text-blue-400 space-y-1.5 pl-5 mb-2">
               <li className="flex items-center">
                 <span className="mr-1.5 text-blue-500 dark:text-blue-300">✓</span>
-                More accurate and detailed solutions
+                Accurate and detailed solutions
               </li>
               <li className="flex items-center">
                 <span className="mr-1.5 text-blue-500 dark:text-blue-300">✓</span>
-                Support for a wider range of problems
+                Support for a wide range of math problems
               </li>
               <li className="flex items-center">
                 <span className="mr-1.5 text-blue-500 dark:text-blue-300">✓</span>
-                Step-by-step detailed solution explanations
+                Clear step-by-step explanations
               </li>
             </ul>
           </div>
@@ -86,7 +86,7 @@ export default function Home() {
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    Tip: You can have chat with WolframAlpha too (ex: hello).
+                    Tip: Enter any math problem or question for detailed solutions.
                   </p>
                 </div>
                 <div className="pt-3">

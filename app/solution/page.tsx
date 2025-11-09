@@ -43,7 +43,7 @@ const ApiNotification = ({ status, message }: { status: 'loading' | 'success' | 
         <div>{message}</div>
         {status === 'error' && (
           <div className="mt-1 text-xs">
-            Unable to calculate with local Ollama AI. Please check that Ollama is running or try a different problem format.
+            Unable to calculate with Gemini AI. Please check your API key configuration or try a different problem format.
           </div>
         )}
       </div>
@@ -131,19 +131,19 @@ function SolutionContent() {
     setIsLoading(true);
     setSolution([]);
     setApiStatus('loading');
-    setApiMessage('Connecting to local Ollama AI...');
+    setApiMessage('Connecting to Gemini AI...');
 
     try {
       // Prepare query for Wolfram Alpha
       const query = prepareWolframQuery(problem);
       
-      // Call our API endpoint that connects to WolframAlpha
-      const response = await axios.get(`/api/wolfram?query=${encodeURIComponent(query)}`);
+      // Call our API endpoint that connects to Gemini
+      const response = await axios.get(`/api/gemini?query=${encodeURIComponent(query)}`);
       
       if (response.data.success) {
         setSolution(response.data.steps);
         setApiStatus('success');
-        setApiMessage('Calculations completed successfully with local Ollama AI');
+        setApiMessage('Calculations completed successfully with Gemini AI');
       } else {
         setApiStatus('error');
         setApiMessage('The API could not solve this problem');
@@ -152,8 +152,8 @@ function SolutionContent() {
     } catch (err) {
       console.error('API connection error:', err);
       setApiStatus('error');
-      setApiMessage('Failed to connect to local Ollama AI');
-      setError('Failed to calculate the solution. Please check that Ollama is running and try again.');
+      setApiMessage('Failed to connect to Gemini AI');
+      setError('Failed to calculate the solution. Please check your Gemini API key is configured and try again.');
     } finally {
       setIsLoading(false);
       
@@ -212,7 +212,7 @@ function SolutionContent() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-zinc-900 dark:border-zinc-100 mb-4"></div>
-            <p className="text-zinc-600 dark:text-zinc-400">Calculating with local Ollama...</p>
+            <p className="text-zinc-600 dark:text-zinc-400">Calculating with Gemini AI...</p>
           </div>
         ) : error ? (
           <div className="p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/50 rounded-lg text-red-600 dark:text-red-400 text-center">

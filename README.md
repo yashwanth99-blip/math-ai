@@ -7,7 +7,7 @@
 
 ## 🚀 About MathAI
 
-MathAI is a powerful web application built with Next.js that allows users to solve a wide range of mathematical problems. Leveraging the powerful WolframAlpha computational engine, MathAI provides detailed step-by-step solutions to help students, educators, and professionals understand the solution process, not just the final answer.
+MathAI is a powerful web application built with Next.js that allows users to solve a wide range of mathematical problems. Leveraging Google's advanced Gemini AI, MathAI provides detailed step-by-step solutions to help students, educators, and professionals understand the solution process, not just the final answer.
 
 This project was created as a single-developer effort to make advanced mathematical problem-solving more accessible to everyone.
 
@@ -28,14 +28,14 @@ This project was created as a single-developer effort to make advanced mathemati
 - **Math Rendering**: KaTeX
 - **Animation**: Framer Motion
 - **PDF Generation**: html2canvas, jsPDF
-- **API Integration**: WolframAlpha API
-- **Local Computation**: Math.js (fallback when API is unavailable)
+- **AI Integration**: Google Gemini API
+- **Additional Libraries**: Math.js, Tesseract.js for OCR
 
 ## 📋 Prerequisites
 
 - Node.js (v18.0.0 or later)
 - npm (v9.0.0 or later)
-- WolframAlpha API key (optional, but recommended for best results)
+- Google Gemini API key (required for solving problems)
 
 ## 🔧 Installation
 
@@ -52,9 +52,9 @@ This project was created as a single-developer effort to make advanced mathemati
 
 3. Set up environment variables:
    - Create a `.env.local` file in the root directory
-   - Add your WolframAlpha API key:
+   - Add your Google Gemini API key (get it from https://ai.google.dev):
      ```
-     NEXT_SECRET_WOLFRAM_APP_ID=your-api-key-here
+     NEXT_PUBLIC_GEMINI_API_KEY=your-api-key-here
      ```
 
 4. Start the development server:
@@ -116,9 +116,9 @@ This project was created as a single-developer effort to make advanced mathemati
 
 While we strive to provide accurate solutions, please note that:
 
-1. Results from local Ollama AI may occasionally contain errors
-2. Local AI processing may take longer than cloud services
-3. Complex problems may require specialized expertise to verify
+1. Results from Gemini AI may occasionally need verification
+2. Complex problems may require specialized expertise to verify
+3. API usage is subject to Google's rate limits and quotas
 
 Always double-check important solutions against other sources!
 
@@ -128,8 +128,7 @@ This project is licensed under the GPL-3.0 License - see the [LICENSE](LICENSE) 
 
 ## 🙏 Acknowledgements
 
-- [Ollama](https://ollama.ai/) for providing local AI model hosting
-- [Gemma 3](https://ollama.ai/library/gemma3) for the powerful AI model
+- [Google Gemini AI](https://ai.google.dev/) for the powerful AI model
 - [Next.js](https://nextjs.org/) for the React framework
 - [Tailwind CSS](https://tailwindcss.com/) for styling
 - [KaTeX](https://katex.org/) for beautiful math rendering
